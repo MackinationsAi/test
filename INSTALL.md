@@ -1,0 +1,50 @@
+# Installation Guide
+
+## Install with pip
+
+```bash
+pip install .
+pip install .[dev]  # Installe aussi les outils de dev
+```
+
+## Install with Poetry
+
+Ensure you have [Poetry](https://python-poetry.org/docs/#installation) installed on your system.
+
+To install all dependencies:
+
+```bash
+poetry install
+```
+
+### Handling `flash-attn` Installation Issues
+
+If `flash-attn` fails due to **PEP 517 build issues**, you can try one of the following fixes.
+
+#### No-Build-Isolation Installation (Recommended)
+```bash
+poetry run pip install --upgrade pip setuptools wheel
+poetry run pip install flash-attn --no-build-isolation
+poetry install
+```
+
+#### Install from Git (Alternative)
+```bash
+poetry run pip install git+https://github.com/Dao-AILab/flash-attention.git
+```
+
+---
+
+### Running the Model
+
+Once the installation is complete, you can run **Wan2.2** using:
+
+```bash
+poetry run python generate.py --task Animate-14B --size '1280*720' --ckpt_dir ./Wan2.2-Animate-14B --prompt ""
+```
+
+#### Format
+```bash
+black .
+isort .
+```
